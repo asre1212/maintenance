@@ -944,6 +944,7 @@
   </div>
   <div class="sheet-content">
     <div class="section-title" style="padding-left: 4px;">Data</div>
+<button type="button" class="" id="auto-backup-open" onclick="window.backup?.open()">Auto Backup</button>
     <div class="menu-list">
       <div class="menu-item" id="export-json">
         <div class="menu-icon" style="background: var(--accent);"><svg><use href="#i-download"/></svg></div>
@@ -1042,6 +1043,7 @@ function loadItems() {
 function saveItems() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+    window.backup?.capture();
     return true;
   } catch (e) {
     // Most likely the storage quota was exceeded by large attachments.
@@ -1817,6 +1819,10 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+</script>
+<script src="./auto-backup.js"></script>
+<script>
+window.backup = TrackerBackup.setup({id: 'maintenance', validate: x => Array.isArray(x) && x.every(i => i && typeof i.id === 'string' && /^[a-z0-9_-]{1,160}$/i.test(i.id) && typeof i.title === 'string' && Array.isArray(i.attachments) && i.attachments.every(a => a && typeof a.name === 'string' && /^data:(application\/pdf|image\/(png|jpeg|webp|gif|heic|heif));base64,/i.test(a.data))), read: () => JSON.parse(localStorage.getItem('toolbox.items.v1') || 'null'), write: payload => localStorage.setItem('toolbox.items.v1', JSON.stringify(payload))});
 </script>
 </body>
 </html>

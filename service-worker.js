@@ -1,8 +1,9 @@
 /* Toolbox service worker — caches app shell so it works offline once loaded. */
-const CACHE = "toolbox-v3";
+const CACHE = "toolbox-v4";
 const ASSETS = [
   "./",
   "./index.html",
+  "./auto-backup.js",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",
