@@ -1,5 +1,5 @@
 /* Toolbox service worker — caches app shell so it works offline once loaded. */
-const CACHE = "toolbox-v4";
+const CACHE = "toolbox-v5";
 const ASSETS = [
   "./",
   "./index.html",
